@@ -43,7 +43,7 @@ A road-traffic accident analysis and report generation system. It carries accide
 
 Built as a provincial innovation project I led end to end: **expert-small-model + LLM architecture**, a fine-tuned Qwen3-4B producing structured analysis checklists that guide the larger model through alternating retrieval. A report harness adds evidence snapshots, independent review and revision, budgets, and audit on top of the generation path. Two invention patents filed, one software copyright pending, deployed and still running.
 
-### [SafetyRAISE-Lora](https://github.com/QianYan-Art/SafetyRAISE-Lora) <img src="https://img.shields.io/github/stars/QianYan-Art/SafetyRAISE-Lora?style=flat-square&labelColor=F4FAFF&color=BFDFFF&label=%E2%98%85" alt="stars" />
+### [SafetyRAISE-MainAgent](https://github.com/QianYan-Art/SafetyRAISE-MainAgent) <img src="https://img.shields.io/github/stars/QianYan-Art/SafetyRAISE-MainAgent?style=flat-square&labelColor=F4FAFF&color=BFDFFF&label=%E2%98%85" alt="stars" />
 
 `LoRA` `QLoRA` `Jetson Orin` `llama.cpp` `Evaluation`
 
