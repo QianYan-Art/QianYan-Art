@@ -43,14 +43,6 @@ A road-traffic accident analysis and report generation system. It carries accide
 
 Built as a provincial innovation project I led end to end: **expert-small-model + LLM architecture**, a fine-tuned Qwen3-4B producing structured analysis checklists that guide the larger model through alternating retrieval. A report harness adds evidence snapshots, independent review and revision, budgets, and audit on top of the generation path. Two invention patents filed, one software copyright pending, deployed and still running.
 
-### [SafetyRAISE-MainAgent](https://github.com/QianYan-Art/SafetyRAISE-MainAgent) <img src="https://img.shields.io/github/stars/QianYan-Art/SafetyRAISE-MainAgent?style=flat-square&labelColor=F4FAFF&color=BFDFFF&label=%E2%98%85" alt="stars" />
-
-`LoRA` `QLoRA` `Jetson Orin` `llama.cpp` `Evaluation`
-
-The complete training assets for SafetyRAISE's report model: a rank-16 LoRA on the upper 32 layers of Qwen3.8-27B, trained entirely on a **single Jetson AGX Orin 64 GB**, merged and quantized to Q4_K_M GGUF and served with a retrained MTP draft head through a patched llama.cpp.
-
-Everything needed to continue the work is here — synthetic SFT/RL datasets with lineage, the production prompt and schema assets, an evaluation harness with a live-environment simulator, llama.cpp decoding patches (adaptive draft length, draft vocabulary subsets), a technical report, and a handover guide that records what worked, what was falsified, and where the model still falls short of the teacher.
-
 ### [SafetyRAISE-LMEngine](https://github.com/QianYan-Art/SafetyRAISE-LMEngine) <img src="https://img.shields.io/github/stars/QianYan-Art/SafetyRAISE-LMEngine?style=flat-square&labelColor=FFF4F7&color=F6C8D8&label=%E2%98%85" alt="stars" />
 
 `Rust` `LLM Inference` `GGUF` `MTP` `HTTP/SSE`
@@ -58,6 +50,14 @@ Everything needed to continue the work is here — synthetic SFT/RL datasets wit
 A large-model inference framework written from scratch in Rust (crate `rsinfer`) — model weights, tokenizer, chat templates, request scheduling, generation state, and backend execution under one runtime contract. It serves as the expert small model behind SafetyRAISE while staying a readable reference implementation.
 
 Supports safetensors and GGUF containers across Qwen2 / Qwen3 / Qwen3.5 text models (hybrid attention and GDN state managed by their own contracts), limited vision input, and Qwen3.5 MTP with full target-distribution verification and transactional rollback — speculative tokens are only published after verification commits. Ships a bounded scheduler with chunked prefill, a wgpu Q8 linear backend guarded by capability checks, and an OpenAI-style HTTP/SSE service subset with API-key auth — with validation evidence and experiment boundaries documented separately, not folded into the marketing.
+
+### [SafetyRAISE-MainAgent](https://github.com/QianYan-Art/SafetyRAISE-MainAgent) <img src="https://img.shields.io/github/stars/QianYan-Art/SafetyRAISE-MainAgent?style=flat-square&labelColor=F4FAFF&color=BFDFFF&label=%E2%98%85" alt="stars" />
+
+`LoRA` `QLoRA` `Jetson Orin` `llama.cpp` `Evaluation`
+
+The complete training assets for SafetyRAISE's report model: a rank-16 LoRA on the upper 32 layers of Qwen3.8-27B, trained entirely on a **single Jetson AGX Orin 64 GB**, merged and quantized to Q4_K_M GGUF and served with a retrained MTP draft head through a patched llama.cpp.
+
+Everything needed to continue the work is here — synthetic SFT/RL datasets with lineage, the production prompt and schema assets, an evaluation harness with a live-environment simulator, llama.cpp decoding patches (adaptive draft length, draft vocabulary subsets), a technical report, and a handover guide that records what worked, what was falsified, and where the model still falls short of the teacher.
 
 ## On Hugging Face
 
